@@ -136,3 +136,7 @@ Journey convention, read by the backend JOURNEYS gate:
   development proxy; never hardcode hosts or production URLs.
 - Do not add `dangerouslySetInnerHTML`, telemetry, or analytics without an
   explicit requirement and a security review.
+
+## Commit hooks
+
+Run once per clone: `git config core.hooksPath scripts/hooks` (blocks bad commit subjects; tests: `python3 scripts/test_commit_subject_check.py`).
