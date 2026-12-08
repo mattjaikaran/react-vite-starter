@@ -24,7 +24,7 @@ concurrency:
 # skipped.
 jobs:
   changes:
-    runs-on: &runner [self-hosted, Linux, X64, react-vite-starter]
+    runs-on: &runner ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || fromJSON('["self-hosted","Linux","X64","react-vite-starter"]') }}
     timeout-minutes: 5
     outputs:
       code: ${{ steps.scope.outputs.code }}
